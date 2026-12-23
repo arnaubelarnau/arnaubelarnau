@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Arnau Bel Arnau - Architecture Portfolio</title>
+
+    <meta name="description" content="Arnau Bel Arnau - Portafolis d’arquitectura" data-i18n-meta="description">
+    <meta name="keywords" content="architecture, modern, portfolio, Arnau Bel Arnau">
+
+
+    <style>
+
+
+        /* =====================================================
+           RESET
+           ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =====================================================
+           VARIABLES
+           ===================================================== */
+
+        :root {
+            --primary: #FFFFFF;
+            --secondary: #000000;
+            --background: #A2C68E;
+            --accent: #7AB46A;
+            --dark-green: #5E8C4A;
+        }
+
+
+        /* =====================================================
+           TIPOGRAFÍA PERSONALIZADA
+           ===================================================== */
+
+        @font-face {
+            font-family: "ArnauBelArnau";
+            src: url("ArnauBelArnauBold-Regular.ttf") format("truetype");
+            font-weight: normal;
+            font-style: normal;
+        }
+
+
+
+        /* =====================================================
+           SCROLLBAR MINIMALISTA: RECTÁNGULO NEGRO SOBRE LÍNEA FINA
+           (sustituye a la barra nativa de la página, en el lado derecho)
+           ===================================================== */
+
+        html {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+        #page-scroll {
+            position: fixed;
+            top: 0;
+            right: 6px;
+            bottom: 0;
+            width: 14px;
+            z-index: 1100;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        #page-scroll::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            transform: translateX(-50%);
+            background: #000000;
+        }
+
+        #page-scroll-thumb {
+            position: absolute;
+            left: 50%;
+            width: 7px;
+            min-height: 36px;
+            transform: translateX(-50%);
+            background: #000000;
+            border-radius: 0;
+            cursor: grab;
+        }
+
+        #page-scroll-thumb:active {
+            cursor: grabbing;
+        }
+
+        #page-scroll[hidden] {
+            display: none;
+        }
+
+        /* =====================================================
+           BODY
+           ===================================================== */
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            line-height: 1.6;
+            color: var(--secondary);
+            background: var(--background);
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================================
+           TIPOGRAFÍA ARNAU BEL ARNAU
+           ===================================================== */
+
+        .nombre-personalizado {
+            font-family: "ArnauBelArnau", sans-serif !important;
+        }
+
+
+        /* =====================================================
+           HTML
+           ===================================================== */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        /* =====================================================
+           HEADER
+           ===================================================== */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+
+            background: rgba(162, 198, 142, 0.95);
+            backdrop-filter: blur(20px);
+
+            z-index: 1000;
+
+            padding: 1rem 5%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+
+        /* =====================================================
+           NAVEGACIÓN
+           ===================================================== */
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+
+        nav a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+
+            transition: color 0.3s ease;
+
+            position: relative;
+        }
+
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+        }
+
+
+        nav a::after {
+            content: '';
+
+            position: absolute;
+
+            bottom: -5px;
+            left: 0;
+
+            width: 0;
+            height: 2px;
+
+            background: var(--primary);
+
+            transition: width 0.3s ease;
+        }
+
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+
+        /* =====================================================
+           BOTONES
+           ===================================================== */
+
+        .cta-button {
+
+            font-family: "Times New Roman", Times, serif;
+            font-weight: 700;
+
+            background: var(--secondary);
+
+            color: var(--primary);
+
+            padding: 0.8rem 2rem;
+
+            border-radius: 50px;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+
+            border: 2px solid var(--secondary);
+        }
+
+
+        .cta-button:hover {
+
+            background: var(--primary);
+
+            color: var(--secondary);
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           HERO
+           ===================================================== */
+
+        .hero {
+
+            height: 100vh;
+
+            width: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background: #000000;
+        }
+
+
+        /* =====================================================
+           VIDEO DE FONDO
+           ===================================================== */
+
+        .video-fallback {
+            position: absolute;
+            z-index: 2;
+            color: var(--primary);
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .video-background {
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            z-index: 0;
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           CAPA SOBRE EL VÍDEO
+           ===================================================== */
+
+        .hero::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            background: rgba(0,0,0,0.15);
+
+            z-index: 1;
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           CONTENIDO HERO
+           ===================================================== */
+
+        .hero-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            padding: 20px;
+        }
+
+
+        /* DEGRADADO NEGRO DESCENDENTE DETRÁS DEL LEMA */
+
+        .hero-content::before {
+
+            content: '';
+
+            position: absolute;
+
+            left: 50%;
+            top: -30vh;
+
+            width: 100vw;
+            height: 85vh;
+
+            transform: translateX(-50%);
+
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.85) 0%,
+                rgba(0, 0, 0, 0.70) 35%,
+                rgba(0, 0, 0, 0.35) 65%,
+                rgba(0, 0, 0, 0) 100%
+            );
+
+            z-index: -1;
+
+            pointer-events: none;
+        }
+
+
+        /* TÍTULO PRINCIPAL */
+
+        .hero-content h1 {
+
+            font-family: "Times New Roman", Times, serif;
+
+            font-size: clamp(3rem, 8vw, 6rem);
+
+            font-weight: 800;
+
+            color: var(--primary);
+
+            margin-bottom: 1rem;
+
+            opacity: 0;
+
+            transform: translateY(30px);
+
+            animation: fadeInUp 1s 0.3s forwards;
+        }
+
+
+        /* NOMBRE ARNAU EN EL HERO */
+
+        .hero-content .hero-name {
+
+            font-family: "ArnauBelArnau", sans-serif !important;
+
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+
+            color: var(--primary);
+
+            margin-bottom: 0.5rem;
+
+            opacity: 0;
+
+            transform: translateY(30px);
+
+            animation: fadeInUp 1s 0.6s forwards;
+        }
+
+
+        /* ARQUITECTURA + DISEÑO */
+
+        .hero-content .hero-subtitle {
+
+            font-family: "Times New Roman", Times, serif;
+
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+
+            color: var(--primary);
+
+            margin-bottom: 1rem;
+
+            opacity: 0;
+
+            transform: translateY(30px);
+
+            animation: fadeInUp 1s 0.75s forwards;
+        }
+
+
+        .hero-cta {
+
+            display: inline-block;
+
+            opacity: 0;
+
+            animation: fadeInUp 1s 0.9s forwards;
+        }
+
+
+        @keyframes fadeInUp {
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =====================================================
+           PROJECTS
+           ===================================================== */
+
+        .projects {
+
+            padding: 80px 0 0;
+
+            width: 100%;
+
+            margin: 0;
+        }
+
+
+        /* =====================================================
+           TÍTULOS DE PROYECTOS
+           ===================================================== */
+
+        .section-title {
+
+            font-family: "ArnauBelArnau", sans-serif !important;
+
+            text-align: left;
+
+            font-size: clamp(2rem, 4vw, 3rem);
+
+            line-height: 1;
+
+            color: var(--secondary);
+
+            background: var(--background);
+
+            margin: 0;
+
+            padding:
+
+                18px 5%
+
+                8px 5%;
+
+            position: relative;
+
+            z-index: 5;
+
+            transform: translateY(12px);
+        }
+
+
+        /* =====================================================
+           CARRUSEL HORIZONTAL
+           ===================================================== */
+
+
+        .project-info {
+            max-width: 1100px;
+            margin: 2rem auto 5rem;
+            padding: 0 5%;
+            font-size: 1rem;
+            line-height: 1.65;
+        }
+        .project-info p { margin: 0.18rem 0; }
+        .project-info .project-description { margin-top: 1.25rem; }
+
+        .carousel {
+
+            display: flex;
+
+            flex-direction: row;
+
+            flex-wrap: nowrap;
+
+            width: 100vw;
+
+            height: calc(100vh - 80px);
+
+            overflow-x: auto;
+
+            overflow-y: hidden;
+
+            margin: 0;
+
+            padding: 0;
+
+            gap: 0;
+
+            scrollbar-width: none;
+
+            -ms-overflow-style: none;
+        }
+
+
+        .carousel::-webkit-scrollbar {
+
+            display: none;
+        }
+
+
+        /* =====================================================
+           SLIDES
+           ===================================================== */
+
+        .carousel .slide {
+
+            flex: 0 0 auto;
+
+            height: calc(100vh - 80px);
+
+            width: auto;
+
+            min-width: 0;
+
+            margin: 0;
+
+            padding: 0;
+
+            border: 0;
+        }
+
+
+        /* =====================================================
+           IMÁGENES
+           ===================================================== */
+
+        .carousel .slide img {
+
+            display: block;
+
+            height: calc(100vh - 80px);
+
+            width: auto;
+
+            max-width: none;
+
+            object-fit: contain;
+
+            margin: 0;
+
+            padding: 0;
+
+            border: 0;
+        }
+
+
+        /* =====================================================
+           CONTACTO / SOCIAL
+           ===================================================== */
+
+        .contact {
+
+            padding: 100px 5% 80px;
+
+            text-align: center;
+
+            max-width: 1000px;
+
+            margin: 0 auto;
+        }
+
+
+        .contact h2 {
+
+            font-family: "Times New Roman", Times, serif;
+
+            font-size: 3rem;
+
+            margin-bottom: 2rem;
+        }
+
+
+        .contact-links {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 1.5rem;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 3rem;
+        }
+
+
+        .contact-link {
+
+            color: var(--secondary);
+
+            text-decoration: none;
+
+            font-family: "Times New Roman", Times, serif;
+
+            font-size: 1.1rem;
+
+            padding: 1rem 2rem;
+
+            border:
+
+                2px solid
+
+                rgba(255,255,255,0.3);
+
+            border-radius: 50px;
+
+            transition: all 0.3s ease;
+        }
+
+
+        .contact-link:hover {
+
+            background: var(--secondary);
+
+            color: var(--primary);
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =====================================================
+           FOOTER
+           ===================================================== */
+
+        footer {
+
+            background: var(--secondary);
+
+            color: var(--primary);
+
+            text-align: center;
+
+            padding: 3rem 5% 2rem;
+        }
+
+
+        .social-links {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 2rem;
+
+            margin-bottom: 2rem;
+        }
+
+
+        .social-link {
+
+            width: 50px;
+
+            height: 50px;
+
+            background:
+
+                rgba(255,255,255,0.1);
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: var(--primary);
+
+            text-decoration: none;
+
+            font-family: "Times New Roman", Times, serif;
+
+            transition: all 0.3s ease;
+        }
+
+
+        .social-link:hover {
+
+            background: var(--primary);
+
+            color: var(--secondary);
+
+            transform: translateY(-5px);
+        }
+
+
+
+        /* =====================================================
+           SELECTOR D'IDIOMA
+           ===================================================== */
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            white-space: nowrap;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 0.95rem;
+        }
+
+        .language-selector button {
+            appearance: none;
+            border: 0;
+            background: transparent;
+            color: var(--secondary);
+            font: inherit;
+            cursor: pointer;
+            padding: 0.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .language-selector button:hover,
+        .language-selector button.active {
+            color: var(--primary);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .language-selector span {
+            opacity: 0.55;
+        }
+
+        /* =====================================================
+           MOBILE
+           ===================================================== */
+
+        @media (max-width: 768px) {
+
+            header {
+
+                padding: 1rem 3%;
+            }
+
+
+            nav ul {
+
+                gap: 1rem;
+            }
+
+
+            .logo {
+
+                font-size: 1.5rem;
+            }
+
+
+            .hero-content h1 {
+
+                font-size: clamp(2.5rem, 10vw, 4rem);
+            }
+
+
+            .section-title {
+
+                font-size: 2rem;
+
+                padding:
+
+                    15px 5%
+
+                    6px 5%;
+
+                transform: translateY(10px);
+            }
+
+
+            .contact-links {
+
+                flex-direction: column;
+
+                align-items: center;
+            }
+
+        }
+
+
+        @media (max-width: 480px) {
+
+            header {
+
+                flex-direction: column;
+
+                gap: 1rem;
+
+                padding: 1rem;
+            }
+
+
+            nav ul {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+        }
+
+
+        /* =====================================================
+           ACCESIBILIDAD
+           ===================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+
+                animation-duration:
+                    0.01ms !important;
+
+                animation-iteration-count:
+                    1 !important;
+
+                transition-duration:
+                    0.01ms !important;
+            }
+        }
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header role="banner">
+
+
+        <a
+            href="#home"
+            class="logo nombre-personalizado"
+            aria-label="Arnau Bel Arnau Architecture"
+        >
+        &nbsp; Arnau Bel Arnau</a>
+
+
+        <nav
+            role="navigation"
+            aria-label="Navegació principal"
+        >
+
+            <ul>
+
+                <li>
+                    <a
+                        href="#home"
+                        class="active"
+                    >
+                        Inici
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#projects">
+                        Projectes
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#contact">
+                        Social
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div class="language-selector" aria-label="Selector d'idioma">
+            <button type="button" data-language="ca" class="active" aria-label="Català">CAT</button>
+            <span>|</span>
+            <button type="button" data-language="es" aria-label="Castellano">ES</button>
+            <span>|</span>
+            <button type="button" data-language="en" aria-label="English">EN</button>
+        </div>
+
+        <a
+            href="#contact"
+            class="cta-button"
+            aria-label="Contacte"
+        >
+            Contacte
+        </a>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+
+    <section
+        id="home"
+        class="hero"
+        role="main"
+    >
+
+
+        <!-- VIDEO DE FONDO -->
+
+        <video
+            class="video-background"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+        >
+
+            <source
+                src="video/interiors.mp4"
+                type="video/mp4"
+            >
+
+        </video>
+
+        <p class="video-fallback" hidden data-i18n="videoFallback">No s’ha pogut carregar el vídeo.</p>
+
+
+        <!-- CONTENIDO DEL HERO -->
+
+        <div class="hero-content">
+
+
+            <h1 data-i18n="slogan">
+                L’ESPAI ÉS COMUNICACIÓ
+            </h1>
+
+
+            <p class="hero-name">
+                Arnau Bel Arnau
+            </p>
+
+
+            <p class="hero-subtitle">
+            Arquitectura + Disseny</p>
+          <p class="hero-subtitle"> <a href="#projects" class="cta-button hero-cta" aria-label="Veure projectes"> PROJECTES</a></p>
+          <p class="hero-subtitle">&nbsp;</p>
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PROYECTOS
+         ===================================================== -->
+
+	
+<p data-i18n="intro">Ni Hao! Soc Arnau Bel Arnau, arquitecte i dissenyador en formació. M’agraden l’arquitectura, l’art i els idiomes. M’acompanyes?</p>
+	
+	
+    <section
+        id="projects"
+        class="projects"
+    >
+ 	 <!--=================================================
+         GUÍA LA RÍA
+         ================================================= -->
+
+        <h2 class="section-title" data-i18n="guiaTitle">
+            GUIA LA RIA
+        </h2>
+
+
+        <div
+            class="carousel"
+            id="carousel-nest"
+        >
+
+
+            <div class="slide">
+
+                <img
+                    src="images/0guialaria/render 0.PNG"
+                    alt="Guia La Ria - Vista aèria"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/0guialaria/poema.jpg"
+                    alt="Guia La Ria - Poema"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/0guialaria/render 1.PNG"
+                    alt="Guia La Ria - Render exterior"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/0guialaria/render3.JPG"
+                    alt="Guia La Ria - Render"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/0guialaria/PLANTA EDITADA 3.jpg"
+                    alt="Guia La Ria - Panell"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/0guialaria/planta 2 3.jpg"
+                    alt="Guia La Ria - Planta"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/0guialaria/secc const.jpg"
+                    alt="Guia La Ria - Secció constructiva"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/0guialaria/axo.jpg"
+                    alt="Guia La Ria - Axonometria"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/0guialaria/maq1.jpg"
+                    alt="Guia La Ria - Maqueta"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/0guialaria/maq2.JPG"
+                    alt="Guia La Ria - Maqueta"
+                >
+
+            </div>
+
+
+        </div>
+
+
+        <div class="project-info">
+            <p data-i18n="guiaProject"></p>
+            <p data-i18n="guiaLocation"></p>
+            <p data-i18n="guiaFor"></p>
+            <p data-i18n="guiaYear"></p>
+            <p data-i18n="guiaAuthor"></p>
+            <p data-i18n="guiaTutors"></p>
+            <p class="project-description" data-i18n="guiaDescription"></p>
+        </div>
+<!-- =================================================
+             THE NEST
+             ================================================= -->
+
+        <h2 class="section-title">
+        THE NEST - &nbsp; UNNC (CHINA)</h2>
+
+
+        <div
+            class="carousel"
+            id="carousel-nest"
+        >
+
+
+            <div class="slide">
+
+                <img
+                    src="images/1thenest/thenest_1aerealview.png"
+                    alt="Guia La Ria - Vista aèria"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/1thenest/thenest_2swimmingpool.jpeg"
+                    alt="Guia La Ria - Poema"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/1thenest/thenest_3exteriorpath.jpeg"
+                    alt="Guia La Ria - Render exterior"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/1thenest/thenest_4basketballcourt.jpeg"
+                    alt="Guia La Ria - Render"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/1thenest/thenest_5panel.jpg"
+                    alt="Guia La Ria - Panell"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/1thenest/thenest_6planta.jpg"
+                    alt="Guia La Ria - Planta"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/1thenest/thenest_10alcats.jpg"
+                    alt="Guia La Ria - Secció constructiva"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/1thenest/thenest_9axonometric.jpg"
+                    alt="Guia La Ria - Axonometria"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/1thenest/thenest_8constructive.jpg"
+                    alt="Guia La Ria - Maqueta"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/1thenest/thenest_7maqueta.JPG"
+                    alt="Guia La Ria - Maqueta"
+                >
+
+            </div>
+
+
+        </div>
+
+        <div class="project-info">
+            <p data-i18n="nestProject"></p>
+            <p data-i18n="nestLocation"></p>
+            <p data-i18n="nestFor"></p>
+            <p data-i18n="nestYear"></p>
+            <p data-i18n="nestAuthor"></p>
+            <p data-i18n="nestTutors"></p>
+            <p class="project-description" data-i18n="nestDescription"></p>
+        </div>
+
+
+
+
+        <!-- =================================================
+             SHANGHAI
+             ================================================= -->
+
+        <h2 class="section-title">
+        STRUCTURE, ARCHES, MASS - UNNC (CHINA)&nbsp; </h2>
+
+
+        <div
+            class="carousel"
+            id="carousel-shanghai"
+        >
+
+
+            <div class="slide">
+
+                <img
+                    src="images/2structurearchesmass/sam_1urbanrender.jpg"
+                    alt="Shanghai - Vista urbana"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/2structurearchesmass/sam_2patio.jpg"
+                    alt="Shanghai - Pati"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/2structurearchesmass/sam_3tripleheight.png"
+                    alt="Shanghai - Triple alçada"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/2structurearchesmass/sam_4office.png"
+                    alt="Shanghai - Oficina"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/2structurearchesmass/sam_5streetelevation.jpg"
+                    alt="Shanghai - Alçat de carrer"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/2structurearchesmass/sam_7planta.jpg"
+                    alt="Shanghai - Planta"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/2structurearchesmass/sam_6section.jpg"
+                    alt="Shanghai - Secció"
+                >
+
+            </div>
+
+
+            <div class="slide">
+
+                <img
+                    src="images/2structurearchesmass/sam_8techtonics.jpg"
+                    alt="Shanghai - Tectònica"
+                >
+
+            </div>
+
+
+        </div>
+
+        <div class="project-info">
+            <p data-i18n="shanghaiProject"></p>
+            <p data-i18n="shanghaiLocation"></p>
+            <p data-i18n="shanghaiFor"></p>
+            <p data-i18n="shanghaiYear"></p>
+            <p data-i18n="shanghaiAuthor"></p>
+            <p data-i18n="shanghaiTutors"></p>
+            <p class="project-description" data-i18n="shanghaiDescription"></p>
+        </div>
+
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SOCIAL / CONTACT
+         ===================================================== -->
+
+    <section
+        id="contact"
+        class="contact"
+    >
+
+
+        <h2 data-i18n="socialTitle">
+            Social
+        </h2>
+
+
+        <div class="contact-links">
+
+
+            <!-- INSTAGRAM -->
+
+            <a
+                href="https://www.instagram.com/arnaubelarnau/"
+                class="contact-link"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Instagram · @arnaubelarnau
+            </a>
+
+
+            <!-- LINKEDIN -->
+
+            <a
+                href="https://www.linkedin.com/in/arnau-bel-arnau-3aaa61390?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                class="contact-link"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                LinkedIn
+            </a>
+
+
+            <!-- EMAIL -->
+
+            <a
+                href="mailto:arnaubel5@gmail.com"
+                class="contact-link"
+            >
+                arnaubel5@gmail.com
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer>
+
+
+        <div class="social-links">
+
+
+            <a
+                href="https://www.instagram.com/arqnau.bel/"
+                class="social-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+            >
+                Instagram
+            </a>
+
+
+            <a
+                href="https://www.linkedin.com/in/arnau-bel-arnau-3aaa61390?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                class="social-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+            >
+                LinkedIn
+            </a>
+
+
+        </div>
+
+
+        <p>
+            © 2026 Arnau Bel Arnau
+        </p>
+
+
+    </footer>
+
+
+
+    <!-- Scrollbar minimalista -->
+    <div id="page-scroll" aria-hidden="true" hidden>
+        <div id="page-scroll-thumb"></div>
+    </div>
+
+
+    <script>
+        const translations = {
+            ca: {
+                navHome: "Inici",
+                navProjects: "Projectes",
+                navSocial: "Social",
+                contact: "Contacte",
+                slogan: "L’ESPAI ÉS COMUNICACIÓ",
+                videoFallback: "No s’ha pogut carregar el vídeo.",
+                architecture: "Arquitectura + Disseny",
+                projectsButton: "PROJECTES",
+                intro: "Ni Hao! Soc Arnau Bel Arnau, arquitecte i dissenyador en formació. M’agraden l’arquitectura, l’art i els idiomes. M’acompanyes?",
+                guiaTitle: "GUIA LA RIA",
+                guiaDescription: "Aquest projecte s’ha lliurat el novembre de 2026 a l’assignatura de Projectes II de la URJC, impartida pels professors Israel Alba Ramis, Almudena de Benito Alonso i Ignacio Hornillos Cárdenas. Se situa a la ria de Vigo i neix de la riquesa del desgast, materialitzada en els amarratges rovellats dels entorns marins.",
+                guiaProject: "Projecte: GUÍA LA RÍA",
+                guiaLocation: "Localització: Vigo, Galícia",
+                guiaFor: "Per a: Projectes II, Universitat Rey Juan Carlos",
+                guiaYear: "Any: 2026",
+                guiaAuthor: "Autor: Arnau Bel Arnau",
+                guiaTutors: "Prof. Israel Alba Ramis, Almudena de Benito Alonso, Ignacio Hornillos Cárdenas",
+                guiaDescription: "«GUÍA LA RÍA» és un centre de vela que neix de la riquesa del desgast, materialitzada en els amarratges rovellats dels entorns marins. El projecte és el límit entre la terra i l’aigua. S’incrusta al mont A Guía i tots els espais s’orienten cap a la ria.",
+                nestProject: "Projecte: THE NEST",
+                nestLocation: "Localització: Ningbo, Xina",
+                nestFor: "Per a: Design Studio 2B, University of Nottingham in Ningbo, Xina",
+                nestYear: "Any: 2026",
+                nestAuthor: "Autor: Arnau Bel Arnau",
+                nestTutors: "Prof. Giaime Botti, Deluo Chen, Alex Zipprich, Eugenio Mangi",
+                nestDescription: "«THE NEST» és un centre esportiu inspirat en els nius dels ocells de l’entorn. La parcel·la està delimitada per un petit canal navegable i una carretera d’entrada al campus universitari del qual forma part. Tots els espais s’orienten cap al riu per afavorir el contacte perpetu amb l’exterior, que tan sovint es negligeix en la majoria de les instal·lacions esportives actuals. THE NEST sorgeix com a contraposició als gimnasos entesos com a fàbriques de cossos, garatges amb màquines. En el projecte es practica esport en un lloc agradable i tranquil. El bambú com a material principal respon a la tradició vernacla i a la idea de niu.",
+                shanghaiProject: "Projecte: STRUCTURE, ARCHES, MASS",
+                shanghaiLocation: "Localització: Xangai, Xina",
+                shanghaiFor: "Per a: Design Studio 2A, University of Nottingham in Ningbo, Xina",
+                shanghaiYear: "Any: 2025",
+                shanghaiAuthor: "Autor: Arnau Bel Arnau",
+                shanghaiTutors: "Prof. Yat-Ming Loo, Feiyue Chen, Eugenio Mangi",
+                shanghaiDescription: "«STRUCTURE, ARCHES, MASS» utilitza l’arc com a síntesi de l’arquitectura postmoderna contigua, fent-se ressò dels grans halls manieristes de la ciutat. En aquesta arquitectura, la cultura xinesa té un paper important en la simetria primerenca de la planta baixa, en el para-sol de la coberta i en la façana de gelosia de formigó. Es conjuguen el passat tradicional i l’eclèctic amb les tendències pop, tots agents del Xangai actual.",
+                socialTitle: "Social",
+                description: "Arnau Bel Arnau - Portafolis d’arquitectura",
+                navLabel: "Navegació principal",
+                imageAlts: [
+                    "Guia La Ria - Vista aèria", "Guia La Ria - Poema", "Guia La Ria - Render exterior",
+                    "Guia La Ria - Render", "Guia La Ria - Panell", "Guia La Ria - Planta",
+                    "Guia La Ria - Secció constructiva", "Guia La Ria - Axonometria",
+                    "Guia La Ria - Maqueta", "Guia La Ria - Maqueta",
+                    "The Nest - Vista aèria", "The Nest - Piscina", "The Nest - Camí exterior",
+                    "The Nest - Pista de bàsquet", "The Nest - Panell", "The Nest - Planta",
+                    "The Nest - Alçats", "The Nest - Axonometria", "The Nest - Detall constructiu",
+                    "The Nest - Maqueta", "Shanghai - Vista urbana", "Shanghai - Pati",
+                    "Shanghai - Triple alçada", "Shanghai - Oficina", "Shanghai - Alçat de carrer",
+                    "Shanghai - Planta", "Shanghai - Secció", "Shanghai - Tectònica"
+                ]
+            },
+            es: {
+                navHome: "Inicio",
+                navProjects: "Proyectos",
+                navSocial: "Social",
+                contact: "Contacto",
+                slogan: "EL ESPACIO ES COMUNICACIÓN",
+                videoFallback: "No se ha podido cargar el vídeo.",
+                architecture: "Arquitectura + Diseño",
+                projectsButton: "PROYECTOS",
+                intro: "Ni Hao! Soy Arnau Bel Arnau, arquitecto y diseñador en formación. Me gustan la arquitectura, el arte y los idiomas. ¿Me acompañas?",
+                guiaTitle: "GUÍA LA RÍA",
+                guiaDescription: "Este proyecto se ha entregado en noviembre de 2026 en la asignatura de Proyectos II de la URJC, impartida por los profesores Israel Alba Ramis, Almudena de Benito Alonso e Ignacio Hornillos Cárdenas. Se sitúa en la ría de Vigo y nace de la riqueza del desgaste, materializada en los amarres oxidados de los entornos marinos.",
+                guiaProject: "Proyecto: GUÍA LA RÍA",
+                guiaLocation: "Localización: Vigo, Galicia",
+                guiaFor: "Para: Proyectos II, Universidad Rey Juan Carlos",
+                guiaYear: "Año: 2026",
+                guiaAuthor: "Autor: Arnau Bel Arnau",
+                guiaTutors: "Prof. Israel Alba Ramis, Almudena de Benito Alonso, Ignacio Hornillos Cárdenas",
+                guiaDescription: "«GUÍA LA RÍA» es un centro de vela que nace de la riqueza del desgaste, materializada en los amarres oxidados de los entornos marinos. El proyecto es el límite entre la tierra y el agua. Se incrusta en el monte A Guía y todos los espacios se orientan hacia la ría.",
+                nestProject: "Proyecto: THE NEST",
+                nestLocation: "Localización: Ningbo, China",
+                nestFor: "Para: Design Studio 2B, University of Nottingham in Ningbo, China",
+                nestYear: "Año: 2026",
+                nestAuthor: "Autor: Arnau Bel Arnau",
+                nestTutors: "Prof. Giaime Botti, Deluo Chen, Alex Zipprich, Eugenio Mangi",
+                nestDescription: "«THE NEST» es un centro deportivo inspirado en los nidos de aves del entorno. La parcela está delimitada por un pequeño canal navegable y una carretera de entrada al campus universitario del que forma parte. Todos los espacios se orientan hacia el río para favorecer el perpetuo contacto con el exterior, que tantas veces se descuida en la mayoría de las instalaciones deportivas actuales. THE NEST surge como contraposición a los gimnasios en tanto que fábricas de cuerpos, garajes con máquinas. En el proyecto se hace deporte en un lugar agradable y tranquilo. El bambú como material principal responde a la tradición vernácula y a la idea de nido.",
+                shanghaiProject: "Proyecto: STRUCTURE, ARCHES, MASS",
+                shanghaiLocation: "Localización: Shanghái, China",
+                shanghaiFor: "Para: Design Studio 2A, University of Nottingham in Ningbo, China",
+                shanghaiYear: "Año: 2025",
+                shanghaiAuthor: "Autor: Arnau Bel Arnau",
+                shanghaiTutors: "Prof. Yat-Ming Loo, Feiyue Chen, Eugenio Mangi",
+                shanghaiDescription: "«STRUCTURE, ARCHES, MASS» utiliza el arco como síntesis de la arquitectura posmoderna contigua, haciéndose eco de los magnos halls manieristas de la urbe. En esta arquitectura, juega un papel importante la cultura china en la precoz simetría de la planta baja, en el parasol de la cubierta y en la fachada de celosía de hormigón. Se conjuga el pasado tradicional y el ecléctico con las tendencias pop, todos agentes del Shanghái actual.",
+                socialTitle: "Social",
+                description: "Arnau Bel Arnau - Portfolio de arquitectura",
+                navLabel: "Navegación principal",
+                imageAlts: [
+                    "Guía La Ría - Vista aérea", "Guía La Ría - Poema", "Guía La Ría - Render exterior",
+                    "Guía La Ría - Render", "Guía La Ría - Panel", "Guía La Ría - Planta",
+                    "Guía La Ría - Sección constructiva", "Guía La Ría - Axonometría",
+                    "Guía La Ría - Maqueta", "Guía La Ría - Maqueta",
+                    "The Nest - Vista aérea", "The Nest - Piscina", "The Nest - Camino exterior",
+                    "The Nest - Pista de baloncesto", "The Nest - Panel", "The Nest - Planta",
+                    "The Nest - Alzados", "The Nest - Axonometría", "The Nest - Detalle constructivo",
+                    "The Nest - Maqueta", "Shanghai - Vista urbana", "Shanghai - Patio",
+                    "Shanghai - Triple altura", "Shanghai - Oficina", "Shanghai - Alzado de calle",
+                    "Shanghai - Planta", "Shanghai - Sección", "Shanghai - Tectónica"
+                ]
+            },
+            en: {
+                navHome: "Home",
+                navProjects: "Projects",
+                navSocial: "Social",
+                contact: "Contact",
+                slogan: "SPACE IS COMMUNICATION",
+                videoFallback: "The video could not be loaded.",
+                architecture: "Architecture + Design",
+                projectsButton: "PROJECTS",
+                intro: "Ni Hao! I’m Arnau Bel Arnau, an architect and designer in training. I’m interested in architecture, art and languages. Would you like to join me?",
+                guiaTitle: "GUIDE TO THE ESTUARY",
+                guiaDescription: "This project was submitted in November 2026 for the Projects II course at URJC, taught by Israel Alba Ramis, Almudena de Benito Alonso and Ignacio Hornillos Cárdenas. It is located in the Vigo estuary and draws on the richness of weathering, expressed through the rusted mooring fixtures found in marine environments.",
+                guiaProject: "Project: GUÍA LA RÍA",
+                guiaLocation: "Location: Vigo, Galicia",
+                guiaFor: "For: Projects II, Rey Juan Carlos University",
+                guiaYear: "Year: 2026",
+                guiaAuthor: "Author: Arnau Bel Arnau",
+                guiaTutors: "Prof. Israel Alba Ramis, Almudena de Benito Alonso, Ignacio Hornillos Cárdenas",
+                guiaDescription: "“GUÍA LA RÍA” is a sailing centre that emerges from the richness of weathering, embodied in the rusted mooring fixtures of marine environments. The project marks the boundary between land and water. It is embedded in Mount A Guía, with all spaces oriented towards the estuary.",
+                nestProject: "Project: THE NEST",
+                nestLocation: "Location: Ningbo, China",
+                nestFor: "For: Design Studio 2B, University of Nottingham in Ningbo, China",
+                nestYear: "Year: 2026",
+                nestAuthor: "Author: Arnau Bel Arnau",
+                nestTutors: "Prof. Giaime Botti, Deluo Chen, Alex Zipprich, Eugenio Mangi",
+                nestDescription: "“THE NEST” is a sports centre inspired by the bird nests found in its surroundings. The site is bounded by a small navigable canal and an access road to the university campus of which it is part. All spaces face the river to encourage continuous contact with the outdoors, so often neglected in most contemporary sports facilities. THE NEST emerges in contrast to gyms as factories of bodies, garages filled with machines. Here, sport takes place in a pleasant and peaceful setting. Bamboo, the main material, responds to the vernacular tradition and the idea of the nest.",
+                shanghaiProject: "Project: STRUCTURE, ARCHES, MASS",
+                shanghaiLocation: "Location: Shanghai, China",
+                shanghaiFor: "For: Design Studio 2A, University of Nottingham in Ningbo, China",
+                shanghaiYear: "Year: 2025",
+                shanghaiAuthor: "Author: Arnau Bel Arnau",
+                shanghaiTutors: "Prof. Yat-Ming Loo, Feiyue Chen, Eugenio Mangi",
+                shanghaiDescription: "“STRUCTURE, ARCHES, MASS” uses the arch as a synthesis of the surrounding postmodern architecture, echoing the city’s grand Mannerist halls. Chinese culture plays an important role in this architecture through the early symmetry of the ground floor, the roof sunshade and the concrete lattice façade. Traditional and eclectic influences are brought together with pop trends, all of them shaping contemporary Shanghai.",
+                socialTitle: "Social",
+                description: "Arnau Bel Arnau - Architecture Portfolio",
+                navLabel: "Main navigation",
+                imageAlts: [
+                    "Guide to the Estuary - Aerial view", "Guide to the Estuary - Poem", "Guide to the Estuary - Exterior render",
+                    "Guide to the Estuary - Render", "Guide to the Estuary - Presentation board", "Guide to the Estuary - Floor plan",
+                    "Guide to the Estuary - Construction section", "Guide to the Estuary - Axonometric view",
+                    "Guide to the Estuary - Model", "Guide to the Estuary - Model",
+                    "The Nest - Aerial view", "The Nest - Swimming pool", "The Nest - Exterior path",
+                    "The Nest - Basketball court", "The Nest - Presentation board", "The Nest - Floor plan",
+                    "The Nest - Elevations", "The Nest - Axonometric view", "The Nest - Construction detail",
+                    "The Nest - Model", "Shanghai - Urban view", "Shanghai - Courtyard",
+                    "Shanghai - Double-height space", "Shanghai - Office", "Shanghai - Street elevation",
+                    "Shanghai - Floor plan", "Shanghai - Section", "Shanghai - Tectonics"
+                ]
+            }
+        };
+
+        function setLanguage(language) {
+            const t = translations[language] || translations.ca;
+            document.documentElement.lang = language;
+
+            const navLinks = document.querySelectorAll('nav a');
+            if (navLinks[0]) navLinks[0].textContent = t.navHome;
+            if (navLinks[1]) navLinks[1].textContent = t.navProjects;
+            if (navLinks[2]) navLinks[2].textContent = t.navSocial;
+
+            const contactButton = document.querySelector('.cta-button:not(.hero-cta)');
+            if (contactButton) contactButton.textContent = t.contact;
+
+            const video = document.querySelector('.hero video');
+            const videoFallback = document.querySelector('.video-fallback');
+            if (videoFallback) videoFallback.textContent = t.videoFallback;
+            if (video && videoFallback) {
+                video.addEventListener('error', () => {
+                    videoFallback.hidden = false;
+                });
+                const source = video.querySelector('source');
+                if (source) {
+                    source.addEventListener('error', () => {
+                        videoFallback.hidden = false;
+                    });
+                }
+            }
+
+            const subtitle = document.querySelector('.hero-subtitle');
+            if (subtitle) subtitle.textContent = t.architecture;
+
+            const projectsButton = document.querySelector('.hero-cta');
+            if (projectsButton) projectsButton.textContent = t.projectsButton;
+
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.dataset.i18n;
+                if (t[key]) element.textContent = t[key];
+            });
+
+            const metaDescription = document.querySelector('meta[name="description"]');
+            if (metaDescription) metaDescription.content = t.description;
+
+            const nav = document.querySelector('nav');
+            if (nav) nav.setAttribute('aria-label', t.navLabel);
+
+            document.querySelectorAll('.carousel img').forEach((img, index) => {
+                if (t.imageAlts[index]) img.alt = t.imageAlts[index];
+            });
+
+            document.querySelectorAll('.language-selector button').forEach(button => {
+                const active = button.dataset.language === language;
+                button.classList.toggle('active', active);
+                button.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+
+            try {
+                localStorage.setItem('portfolio-language', language);
+            } catch (error) {
+                // The site still works if browser storage is unavailable.
+            }
+        }
+
+        document.querySelectorAll('.language-selector button').forEach(button => {
+            button.addEventListener('click', () => setLanguage(button.dataset.language));
+        });
+
+        let initialLanguage = 'ca';
+        try {
+            const savedLanguage = localStorage.getItem('portfolio-language');
+            if (savedLanguage && translations[savedLanguage]) initialLanguage = savedLanguage;
+        } catch (error) {
+            // Use Catalan as the default language.
+        }
+        setLanguage(initialLanguage);
+
+        /* =====================================================
+           SCROLLBAR MINIMALISTA
+           ===================================================== */
+        (function () {
+            const bar = document.getElementById('page-scroll');
+            const thumb = document.getElementById('page-scroll-thumb');
+            if (!bar || !thumb) return;
+            const root = document.documentElement;
+            let ticking = false;
+
+            function metrics() {
+                const vh = window.innerHeight;
+                const docH = Math.max(root.scrollHeight, document.body.scrollHeight);
+                const max = Math.max(docH - vh, 0);
+                const thumbH = Math.max(36, vh * vh / docH);
+                return { vh, max, thumbH, travel: vh - thumbH };
+            }
+
+            function update() {
+                ticking = false;
+                const m = metrics();
+                if (m.max <= 1) { bar.hidden = true; return; }
+                bar.hidden = false;
+                thumb.style.height = m.thumbH + 'px';
+                const y = window.scrollY || root.scrollTop;
+                thumb.style.top = (y / m.max * m.travel) + 'px';
+            }
+
+            function request() {
+                if (!ticking) { ticking = true; requestAnimationFrame(update); }
+            }
+
+            function scrollToThumbTop(thumbTop) {
+                const m = metrics();
+                const ratio = Math.min(Math.max(thumbTop / m.travel, 0), 1);
+                window.scrollTo({ top: ratio * m.max, behavior: 'instant' });
+            }
+
+            let dragOffset = null;
+
+            thumb.addEventListener('pointerdown', function (e) {
+                dragOffset = e.clientY - thumb.getBoundingClientRect().top;
+                thumb.setPointerCapture(e.pointerId);
+                e.preventDefault();
+                e.stopPropagation();
+            });
+            thumb.addEventListener('pointermove', function (e) {
+                if (dragOffset === null) return;
+                scrollToThumbTop(e.clientY - dragOffset);
+            });
+            function endDrag() { dragOffset = null; }
+            thumb.addEventListener('pointerup', endDrag);
+            thumb.addEventListener('pointercancel', endDrag);
+
+            bar.addEventListener('pointerdown', function (e) {
+                if (e.target === thumb) return;
+                const m = metrics();
+                scrollToThumbTop(e.clientY - m.thumbH / 2);
+            });
+
+            window.addEventListener('scroll', request, { passive: true });
+            window.addEventListener('resize', request);
+            window.addEventListener('load', request);
+            if ('ResizeObserver' in window) new ResizeObserver(request).observe(document.body);
+            update();
+        })();
+    </script>
+
+</body>
+
+</html>
